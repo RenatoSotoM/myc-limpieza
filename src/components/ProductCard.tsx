@@ -91,23 +91,22 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        <div className="pt-3 mt-auto flex items-center justify-between gap-3 border-t border-slate-100">
-                    <div>
-            <span className="text-xl font-bold text-slate-900 block">
+                <div className="pt-3 mt-auto flex items-end justify-between gap-2 border-t border-slate-100">
+          <div className="min-w-0">
+            <span className="text-lg sm:text-xl font-bold text-slate-900 block whitespace-nowrap leading-tight">
               ${activePrice.toLocaleString('es-CL')}
             </span>
             {activePromo && (
-              <span className="text-[11px] font-semibold text-emerald-600">
+              <span className="block text-[11px] font-semibold text-emerald-600 leading-tight mt-0.5 truncate">
                 Promo: {activePromo}
               </span>
             )}
           </div>
 
-
           <button
             type="button"
             onClick={handleAdd}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 sm:px-3.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
               added
                 ? 'bg-emerald-500 text-white'
                 : 'bg-sky-600 hover:bg-sky-700 text-white'
@@ -115,17 +114,18 @@ export function ProductCard({ product }: ProductCardProps) {
           >
             {added ? (
               <>
-                <Check className="w-4 h-4" />
+                <Check className="w-4 h-4 shrink-0" />
                 Agregado
               </>
             ) : (
               <>
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4 shrink-0" />
                 Agregar
               </>
             )}
           </button>
         </div>
+
       </div>
     </article>
   );
