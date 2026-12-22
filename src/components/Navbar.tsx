@@ -24,7 +24,7 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
 
           <a href="#inicio" className="flex items-center gap-2.5">
             <img
-              src="public/logo-myc.jpg"
+              src="logo-myc.jpg"
               alt={STORE_CONFIG.name}
               className="h-10 w-auto rounded-lg object-contain shadow-sm"
             />
