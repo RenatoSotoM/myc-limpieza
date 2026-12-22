@@ -64,3 +64,10 @@ html {
 .animate-drop {
   animation: floatUp linear infinite;
 }
+
+/* Escala al 80% por defecto solo en pantallas de PC */
+@media (min-width: 1024px) {
+  body {
+    zoom: 0.8;
+  }
+}
