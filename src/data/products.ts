@@ -123,7 +123,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 7,
-    name: 'Pack Limpieza Hogar (Virginia / Igenix / Impeke / Lysoform)',
+    name: 'Limpieza Hogar (Virginia / Igenix / Impeke / Lysoform)',
     price: 1800,
     category: 'Lavaloza y Desinfectantes',
     size: 'Lavaloza Virginia 1L',
