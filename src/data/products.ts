@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 4,
-    name: 'Paño y Esponja Multiuso Aileda',
+    name: 'Paño / Esponja Multiuso Aileda',
     price: 1000,
     category: 'Accesorios',
     size: 'Paño 3 un.',
@@ -155,7 +155,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 8,
-    name: 'Virutilla Acero Inoxidable Aileda y Trapero Piso Viking',
+    name: 'Virutilla / Trapero Piso Viking',
     price: 300,
     category: 'Accesorios',
     size: 'Virutilla 1 un.',
@@ -177,7 +177,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 9,
-    name: 'Suavizante Fuzol 1L y Detergente Bio Frescura 800g',
+    name: 'Suavizante Fuzol 1L / Detergente Bio Frescura 800g',
     price: 2000,
     category: 'Suavizantes',
     size: 'Fuzol Hipoalergénico 1L',
@@ -214,7 +214,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 11,
-    name: 'Cepillo Dental Niñ@s Aileda y Pasta Aquafresh 126g',
+    name: 'Cepillo Dental Niñ@s Aileda / Pasta Aquafresh 126g',
     price: 1100,
     category: 'Aseo Personal',
     size: 'Cepillo Niñ@s',
