@@ -90,7 +90,7 @@ export function InfoSections() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ej: Camila"
+              placeholder="Ej: Scarlett"
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>
