@@ -1,4 +1,4 @@
-import { Plus, Check } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { useState } from 'react';
 import type { Product, ProductVariant } from '../types';
 import { useCart } from '../context/CartContext';
@@ -8,24 +8,23 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
-  const [added, setAdded] = useState(false);
+  const { cart, addToCart, updateQuantity } = useCart();
   const [selectedVariant, setSelectedVariant] = useState<
     ProductVariant | undefined
   >(product.variants?.[0]);
 
-    const activePrice = selectedVariant ? selectedVariant.price : product.price;
+  const activePrice = selectedVariant ? selectedVariant.price : product.price;
   const activeSize = selectedVariant ? selectedVariant.label : product.size;
   const activePromo = selectedVariant
     ? selectedVariant.promoLabel
     : product.promoLabel;
 
-
-  const handleAdd = () => {
-    addToCart(product, selectedVariant);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
-  };
+  // Misma lógica de cartKey que en CartContext.tsx
+  const cartKey = selectedVariant
+    ? `${product.id}-${selectedVariant.id}`
+    : `${product.id}`;
+  const cartItem = cart.find((item) => item.cartKey === cartKey);
+  const currentQty = cartItem ? cartItem.quantity : 0;
 
   return (
     <article className="bg-white/90 backdrop-blur-md rounded-2xl border border-white/80 shadow-md overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
@@ -91,7 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-                <div className="pt-3 mt-auto flex items-end justify-between gap-2 border-t border-slate-100">
+        <div className="pt-3 mt-auto flex items-end justify-between gap-2 border-t border-slate-100">
           <div className="min-w-0">
             <span className="text-lg sm:text-xl font-bold text-slate-900 block whitespace-nowrap leading-tight">
               ${activePrice.toLocaleString('es-CL')}
@@ -103,29 +102,41 @@ export function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleAdd}
-            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 sm:px-3.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-              added
-                ? 'bg-emerald-500 text-white'
-                : 'bg-sky-600 hover:bg-sky-700 text-white'
-            }`}
-          >
-            {added ? (
-              <>
-                <Check className="w-4 h-4 shrink-0" />
-                Agregado
-              </>
-            ) : (
-              <>
-                <Plus className="w-4 h-4 shrink-0" />
-                Agregar
-              </>
-            )}
-          </button>
-        </div>
+          {currentQty === 0 ? (
+            <button
+              type="button"
+              onClick={() => addToCart(product, selectedVariant)}
+              className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 sm:px-3.5 rounded-xl text-sm font-medium bg-sky-600 hover:bg-sky-700 text-white transition-all cursor-pointer"
+            >
+              <Plus className="w-4 h-4 shrink-0" />
+              Agregar
+            </button>
+          ) : (
+            <div className="shrink-0 flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 p-1">
+              <button
+                type="button"
+                onClick={() => updateQuantity(cartKey, -1)}
+                aria-label={`Quitar una unidad de ${product.name}`}
+                className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-sky-700 shadow-xs transition hover:bg-sky-100 cursor-pointer"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
 
+              <span className="min-w-[1.5rem] text-center text-sm font-bold text-slate-800 tabular-nums">
+                {currentQty}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => updateQuantity(cartKey, 1)}
+                aria-label={`Agregar otra unidad de ${product.name}`}
+                className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-white transition hover:bg-sky-700 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );
